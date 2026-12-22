@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+  <xsl:output method="xml" encoding="UTF-8" indent="yes"/>
+
+  <xsl:template match="/">
+    <items>
+      <xsl:apply-templates select="//comment"/>
+    </items>
+  </xsl:template>
+
+  <xsl:template match="comment">
+    <item>
+      <xsl:attribute name="id">
+        <xsl:number level="any" count="comment"/>
+      </xsl:attribute>
+
+      <xsl:attribute name="parentid">
+        <xsl:choose>
+          <xsl:when test="ancestor::comment">
+            <xsl:for-each select="ancestor::comment[1]">
+              <xsl:number level="any" count="comment"/>
+            </xsl:for-each>
+          </xsl:when>
+          <xsl:otherwise>0</xsl:otherwise>
+        </xsl:choose>
+      </xsl:attribute>
+
+      <xsl:attribute name="author">
+        <xsl:value-of select="author"/>
+      </xsl:attribute>
+
+      <xsl:value-of select="message"/>
+    </item>
+  </xsl:template>
+
+</xsl:stylesheet>
